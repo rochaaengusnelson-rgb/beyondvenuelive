@@ -122,6 +122,51 @@
     color:var(--cream-dim);
   }
 
+  .live{
+    position:fixed;
+    top:20px;
+    left:20px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 11px;
+    border:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--cream);
+    background:rgba(10,10,9,0.85);
+    z-index:10;
+  }
+  .live-dot{
+    position:relative;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--red);
+  }
+  .live-dot::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    background:var(--red);
+    animation:live-pulse 1.6s ease-out infinite;
+  }
+  @keyframes live-pulse{
+    0%{transform:scale(1);opacity:.7;}
+    100%{transform:scale(2.6);opacity:0;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .live-dot::after{animation:none;}
+  }
+  @media (max-width: 600px){
+    .live{top:14px;left:14px;}
+    .page{padding-top:64px;}
+  }
+
   a{text-decoration:none;}
   :focus-visible{outline:2px solid var(--red); outline-offset:3px;}
 </style>
@@ -129,6 +174,8 @@
 @media (min-width: 768px) and (max-width: 1199px) { .hp-hide-tablet { display: none !important; } }
 @media (min-width: 1200px) { .hp-hide-desktop { display: none !important; } }</style></head>
 <body>
+
+<div class="live"><span class="live-dot" aria-hidden="true"></span>Live</div>
 
 <div class="page" style="padding-bottom: 48px;">
     <div class="logo" style="">BEYOND VENUE <span>DISTRIBUTORS</span></div>
